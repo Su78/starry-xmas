@@ -6,7 +6,7 @@ async function enter(id){
  if(!window.crypto||!crypto.subtle){statusLine.textContent='请用支持 HTTPS 加密的浏览器打开';return}
  try{
  statusLine.textContent='正在准备圣诞礼物…';
- const res=await fetch('star.bin?v=4',{cache:'no-store'});if(!res.ok)throw Error();
+ const res=await fetch('star.bin?v=5');if(!res.ok)throw Error();
  const blob=await res.arrayBuffer();
  const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(id.trim()),'PBKDF2',false,['deriveKey']);
  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:blob.slice(0,16),iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
@@ -14,6 +14,8 @@ async function enter(id){
  document.open();document.write(new TextDecoder().decode(data));document.close()
  }catch{statusLine.textContent='请检查访问码或网络后重试'}
 }
-form.onsubmit=ev=>{ev.preventDefault();enter(field.value)};
+form.onsubmit=ev=>{ev.preventDefault();
+ try{window.xmasAudio=window.xmasAudio||new (window.AudioContext||window.webkitAudioContext)();window.xmasAudio.resume().catch(()=>{})}catch{}
+ enter(field.value)};
 if(/^#[0-9]{7}$/.test(location.hash))enter(location.hash.slice(1));
 </script></html>
