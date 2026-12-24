@@ -6,7 +6,7 @@ async function enter(id){
  if(!window.crypto||!crypto.subtle){statusLine.textContent='请用支持 HTTPS 加密的浏览器打开';return}
  try{
  statusLine.textContent='正在准备圣诞礼物…';
- const res=await fetch('star.bin?v=10');if(!res.ok)throw Error();
+ const res=await fetch('star.bin?v=11');if(!res.ok)throw Error();
  const blob=await res.arrayBuffer();
  const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(id.trim()),'PBKDF2',false,['deriveKey']);
  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:blob.slice(0,16),iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
